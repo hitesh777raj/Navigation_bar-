@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f8f8f8;
+        }
+
+        /* Navbar styling */
+        .navbar {
+            background: #333;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .logo {
+            font-size: 20px;
+            color: #00bfff;
+            font-weight: bold;
+            text-shadow: 
+                0 0 5px black,
+                0 0 10px #00bfff,
+                0 0 20px red ,
+                0 0 40px yellow ;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            padding: 8px 12px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background: #555;
+            border-radius: 5px;
+        }
+
+        /* Mobile Menu Button */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .menu-toggle div {
+            width: 25px;
+            height: 3px;
+            background: white;
+            margin: 4px 0;
+        }
+
+        /* Search bar */
+        .search-bar {
+            margin: 20px;
+            text-align: center;
+        }
+        .search-bar input {
+            width: 80%;
+            padding: 10px;
+            font-size: 16px;
+            border: 2px solid #ccc;
+            border-radius: 25px;
+            outline: none;
+        }
+        .search-bar input:focus {
+            border-color: #00bfff;
+            box-shadow: 0 0 8px #00bfff;
+        }
+
+        /* Content section */
+        .content {
+            padding: 15px;
+            text-align: center;
+            font-size: 16px;
+            color: #333;
+            background: white;
+            margin: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .content h2 {
+            color: #00bfff;
+        }
+
+        /* Contact section footer */
+        .contact-footer {
+            text-align: center;
+            padding: 15px;
+            background: #333;
+            color: white;
+            margin-top: 20px;
+        }
+
+        /* Mobile View */
+        @media (max-width: 600px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                background: #333;
+                position: absolute;
+                top: 50px;
+                right: 20px;
+                width: 150px;
+                padding: 10px;
+                border-radius: 5px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo"><b>Hitesh_Site</b></div>
+        <ul class="nav-links" id="menu">
+            <li><a onclick="showHome()">Home</a></li><br>
+            <li><a onclick="showBooks()">products</a></li><br>
+            <li><a onclick="showTutorials()">Tutorials</a></li><br>
+            <li><a onclick="showContact()">Contact</a></li><br>
+        </ul>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+    </nav>
+
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <input type="text" placeholder="Search for a product...">
+    </div><br>
+<br>
+<br>
+<br>
+<br>
+
+    <!-- Main Content -->
+    <div id="main-content" class="content">
+        <h2>Welcome to Our Site</h2>
+        <p>There are so many types of products like:</p>
+        <p><b>Books, Laptops, Mobiles, Clothes, Shoes, Accessories</b></p>
+    </div>
+
+    <!-- Footer -->
+    <div class="contact-footer">
+        
+    </div>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu").classList.toggle("show");
+        }
+
+        function showHome() {
+            document.getElementById("main-content").innerHTML = `
+                <h2>Welcome to Our Site</h2>
+                <p>There are so many types of products like:</p>
+                <p><b>Books, Laptops, Mobiles, Clothes, Shoes, Accessories</b></p>
+            `;
+        }
+
+        function showBooks() {
+            document.getElementById("main-content").innerHTML = `
+                <h2>Product Not Available</h2>
+                <p>Sorry, the product  section is currently unavailable.</p>
+            `;
+        }
+
+        function showTutorials() {
+            document.getElementById("main-content").innerHTML = `
+                <h2>Tutorials</h2>
+                <p>Coming soon! We will be adding tutorials shortly.</p>
+            `;
+        }
+
+        function showContact() {
+            document.getElementById("main-content").innerHTML = `
+                <h2>Customer Care</h2>
+                <p>If you have any queries, please reach out to our customer care team.</p>
+                <p><b>Phone:</b> +91 ********</p>
+                <p><b>Email:</b> support@mysite.com</p>
+                <p>Our team is available 24/7 to assist you with your concerns.</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>
